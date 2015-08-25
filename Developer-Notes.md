@@ -49,10 +49,6 @@ All information is persisted to an ElasticSearch instance, except for a file cal
 
 Building and deploying the Domain Discovery Tool can either be done manually to create a local development environment, or automatically by conda or Docker for deployment.
 
-A tool for building the application in development-mode assisted by conda is currently a work-in-progress.
-
-## The Conda build environment
-
 The conda build environment is currently only supported on 64-bit OS X and Linux.
 
 First install conda, either through the Anaconda or miniconda installers provided by Continuum.  You will also need Git and a Java Development Kit.  These are system tools that are generally not provided by conda.
@@ -70,7 +66,16 @@ Check out the unmerged branch with Aron's changes for development.
 git checkout ahmadia/dev_mode
 ```
 
-Then, create the conda environment for ddt:
+## Make-based approach
+
+The Makefile should automate the below steps
+```
+make
+```
+
+## Manual installation
+
+Create the conda environment for ddt:
 
 ```
 conda env create
@@ -107,7 +112,7 @@ The above line should copy `config.conf-in` to `config.conf` and replace the `to
 Link in the word2vec data that conda downloaded for you:
 
 ```
-ln $(dirname $(which deactivate))/../data/D_cbow_pdw_8B.pkl ${PWD}/ranking
+ln $(conda info --root)/envs/ddt/data/D_cbow_pdw_8B.pkl ${PWD}/ranking
 ```
 
 You should now have accomplished the following:
@@ -117,9 +122,19 @@ You should now have accomplished the following:
 * Configured CherryPy by writing the `vis/config.conf` file
 * Hard-linked the `D_cbow_pdw_8B.pkl` file into `ranking` 
 
-Double-check that the DDT environment is active and that `which elasticsearch` resolves to the `elasticsearch` in the conda DDT environment.
+## Running ElasticSearch and DDT
+
+Activate DDT with 
+
+```
+source activate ddt
+```
 
 You should now be able to launch `elasticsearch` using `supervisord`.  You can also manually launch it in a second terminal window.
+
+```
+elasticsearch
+```
 
 Now, launch the CherryPy application using the `ddt-dev` script in `bin`:
 
