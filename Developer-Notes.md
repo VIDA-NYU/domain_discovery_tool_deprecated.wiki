@@ -107,7 +107,7 @@ The above line should copy `config.conf-in` to `config.conf` and replace the `to
 Link in the word2vec data that conda downloaded for you:
 
 ```
-ln $(dirname $(which deactivate))/../data ${PWD}/ranking
+ln $(dirname $(which deactivate))/../data/D_cbow_pdw_8B.pkl ${PWD}/ranking
 ```
 
 You should now have accomplished the following:
