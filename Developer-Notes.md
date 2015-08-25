@@ -40,7 +40,7 @@ These libraries live in `vis/html/js/libs`. DDT JavaScript libraries for crawlin
 
 # Coordination
 
-The front-end of DDT is a highly JavaScript-driven interactive single-page web application.  From DDT, the user can trigger new searches to Bing, which are then automatically downloaded and (cached somewhere?) by the Java application (see seeds_generator/download.py for the control structures).  These are then visualized in D3.  Web pages can then be selected and marked as relevant or irrelevant by the user, before finally a model is built for ACHE.
+The front-end of DDT is a highly JavaScript-driven interactive single-page web application.  From DDT, the user can trigger new searches to Bing, which are then automatically downloaded and indexed into ElasticSearch by the Java application (see seeds_generator/download.py for the control structures).  These are then visualized in D3.  Web pages can then be selected and marked as relevant or irrelevant by the user, before finally a model is built for ACHE.
 
 All information is persisted to an ElasticSearch instance, except for a file called queries.txt, which appears to be a brittle way to pass information about the last search query entered by the user to the other applications. 
 
