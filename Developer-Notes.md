@@ -60,12 +60,6 @@ https://github.com/ViDA-NYU/domain_discovery_tool
 cd domain_discovery_tool
 ```
 
-Check out the unmerged branch with Aron's changes for development.
-
-```
-git checkout ahmadia/dev_mode
-```
-
 ## Make-based approach
 
 The Makefile should automate the below steps
